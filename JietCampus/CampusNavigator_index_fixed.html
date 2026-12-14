@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JIET Campus Navigator</title>
+
+    <link rel="stylesheet" href="CampusNavigator_style_fixed.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div>
+                <h2>Campus</h2>
+                <span>Navigator</span>
+            </div>
+        </div>
+
+        <div class="menu-title">
+            DEPARTMENTS
+        </div>
+
+        <div class="department-list">
+
+            <button class="department active"
+                    data-dept="academic"
+                    onclick="selectDepartment('academic', event)">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Academic</span>
+            </button>
+
+            <button class="department"
+                    data-dept="cse"
+                    onclick="selectDepartment('cse', event)">
+                <i class="fa-solid fa-computer"></i>
+                <span>CSE / AIML</span>
+            </button>
+
+            <button class="department"
+                    data-dept="electrical"
+                    onclick="selectDepartment('electrical', event)">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Electrical</span>
+            </button>
+
+            <button class="department"
+                    data-dept="ece"
+                    onclick="selectDepartment('ece', event)">
+                <i class="fa-solid fa-microchip"></i>
+                <span>ECE</span>
+            </button>
+
+            <button class="department"
+                    data-dept="language"
+                    onclick="selectDepartment('language', event)">
+                <i class="fa-solid fa-language"></i>
+                <span>Language</span>
+            </button>
+
+            <button class="department"
+                    data-dept="admin"
+                    onclick="selectDepartment('admin', event)">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Administration</span>
+            </button>
+
+            <button class="department"
+                    data-dept="other"
+                    onclick="selectDepartment('other', event)">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Other Facilities</span>
+            </button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+                <i class="fa-solid fa-circle-info"></i>
+
+                <div>
+                    <strong>Navigation Tip</strong>
+                    <p>Select your current location and destination to find the shortest route.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+                <p class="small-title">JIET CAMPUS</p>
+                <h1>Campus Navigation System</h1>
+            </div>
+
+            <div class="header-right">
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Campus Map Online
+                </div>
+
+                <button class="icon-button">
+                    <i class="fa-solid fa-circle-question"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH CARD -->
+
+        <section class="navigation-card">
+
+            <div class="search-heading">
+
+                <div>
+                    <h2>Where do you want to go?</h2>
+                    <p>Find the shortest route inside the campus.</p>
+                </div>
+
+            </div>
+
+
+            <div class="search-row">
+
+                <!-- START -->
+
+                <div class="location-input">
+
+                    <div class="input-icon start-icon">
+                        <i class="fa-solid fa-circle"></i>
+                    </div>
+
+                    <div class="input-content">
+
+                        <label>FROM</label>
+
+                        <select id="start">
+
+                            <option value="">Select current location</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button class="swap-button"
+                        onclick="swapLocations()">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                </button>
+
+
+                <!-- DESTINATION -->
+
+                <div class="location-input">
+
+                    <div class="input-icon destination-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div class="input-content">
+
+                        <label>TO</label>
+
+                        <select id="end">
+
+                            <option value="">Select destination</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button class="navigate-button"
+                        onclick="findRoute()">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    Find Route
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT -->
+
+        <section class="content-grid">
+
+
+            <!-- MAP -->
+
+            <div class="map-card">
+
+                <div class="map-header">
+
+                    <div>
+
+                        <h2>
+                            <i class="fa-solid fa-map"></i>
+                            Campus Map
+                        </h2>
+
+                        <p>Building & department layout</p>
+
+                    </div>
+
+
+                    <div class="map-controls">
+
+                        <button onclick="zoomIn()">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                        <button onclick="zoomOut()">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <button onclick="resetMap()">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="map-container" id="mapContainer">
+
+                    <div class="map-wrapper" id="mapWrapper">
+
+                        <img src="map.jpg"
+                             id="campusMap"
+                             alt="JIET Campus Map">
+
+                        <svg id="routeSvg"
+                             class="route-svg"
+                             viewBox="0 0 1280 1259">
+
+                            <polyline
+                                id="routeLine"
+                                points=""
+                                fill="none"
+                                stroke="#2563eb"
+                                stroke-width="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                            </polyline>
+
+                        </svg>
+
+
+                        <div id="startMarker"
+                             class="map-marker start-marker">
+
+                            <i class="fa-solid fa-circle"></i>
+
+                        </div>
+
+
+                        <div id="endMarker"
+                             class="map-marker end-marker">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAP LEGEND -->
+
+                <div class="map-legend">
+
+                    <div>
+                        <span class="legend-dot current"></span>
+                        Current Location
+                    </div>
+
+                    <div>
+                        <span class="legend-dot destination"></span>
+                        Destination
+                    </div>
+
+                    <div>
+                        <span class="legend-line"></span>
+                        Navigation Route
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROUTE INFORMATION -->
+
+            <aside class="route-panel">
+
+                <div class="route-title">
+
+                    <div class="route-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Route Details</h2>
+
+                        <p>Navigation information</p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="routePlaceholder"
+                     class="empty-route">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                    </div>
+
+                    <h3>Ready to Navigate</h3>
+
+                    <p>
+                        Select your starting point and destination
+                        to see the route.
+                    </p>
+
+                </div>
+
+
+                <div id="routeDetails"
+                     class="route-details hidden">
+
+                    <div class="route-location">
+
+                        <div class="location-dot blue"></div>
+
+                        <div>
+                            <span>START</span>
+                            <strong id="routeStart">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="route-line"></div>
+
+
+                    <div class="route-location">
+
+                        <div class="location-dot red"></div>
+
+                        <div>
+                            <span>DESTINATION</span>
+                            <strong id="routeEnd">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="route-stats">
+
+                        <div class="stat">
+
+                            <i class="fa-solid fa-person-walking"></i>
+
+                            <div>
+                                <span>Distance</span>
+                                <strong id="distance">-</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <div>
+                                <span>Walking Time</span>
+                                <strong id="walkingTime">-</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="start-navigation"
+                            onclick="startNavigation()">
+
+                        <i class="fa-solid fa-location-arrow"></i>
+
+                        Start Navigation
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- QUICK LOCATIONS -->
+
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Popular Locations</h2>
+
+                    <p>Quickly navigate to commonly visited places.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="location-cards">
+
+                <button onclick="quickNavigate('LT 1')">
+                    <i class="fa-solid fa-chalkboard"></i>
+                    <span>LT 1</span>
+                    <small>Lecture Theatre</small>
+                </button>
+
+                <button onclick="quickNavigate('Computer Lab')">
+                    <i class="fa-solid fa-computer"></i>
+                    <span>Computer Lab</span>
+                    <small>CSE / AIML</small>
+                </button>
+
+                <button onclick="quickNavigate('EMI Lab')">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>EMI Lab</span>
+                    <small>Electrical</small>
+                </button>
+
+                <button onclick="quickNavigate('Language Lab')">
+                    <i class="fa-solid fa-language"></i>
+                    <span>Language Lab</span>
+                    <small>Language</small>
+                </button>
+
+                <button onclick="quickNavigate('Campus Director')">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Campus Director</span>
+                    <small>Administration</small>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script1.js"></script>
+
+</body>
+</html>
